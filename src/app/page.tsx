@@ -5476,8 +5476,8 @@ export default function GravityNotesApp() {
       `}</style>
       
       <div className={`w-full sm:max-w-[400px] h-[100dvh] sm:h-[92vh] sm:max-h-[850px] ${currentTheme.card} sm:rounded-[32px] shadow-2xl relative overflow-hidden gpu-accelerated`}>
-        {/* Left Tabs */}
-        <div className="absolute left-0 top-0 w-12 h-full flex flex-col py-14 z-30">
+        {/* Right Tabs */}
+        <div className="absolute right-0 top-0 w-12 h-full flex flex-col py-14 z-30">
           {tabs.map((tab) => {
             const isActive = activeSection === tab.id;
             const colors = tabColors[tab.id];
@@ -5485,20 +5485,20 @@ export default function GravityNotesApp() {
               <button
                 key={tab.id}
                 onClick={() => handleSectionChange(tab.id)}
-                className={`flex-1 flex items-center justify-center cursor-pointer relative transition-all duration-200 btn-bounce ${colors.bg} ${colors.text} ${isActive ? 'w-14 rounded-r-2xl shadow-lg' : 'w-12 rounded-r-xl opacity-80 hover:opacity-100'}`}
+                className={`flex-1 flex items-center justify-center cursor-pointer relative transition-all duration-200 btn-bounce ${colors.bg} ${colors.text} ${isActive ? 'w-14 rounded-l-2xl shadow-lg' : 'w-12 rounded-l-xl opacity-80 hover:opacity-100'}`}
               >
-                <span className="transform -rotate-90 whitespace-nowrap font-bold text-[10px] tracking-wider flex items-center gap-1">
+                <span className="transform rotate-90 whitespace-nowrap font-bold text-[10px] tracking-wider flex items-center gap-1">
                   <span className="text-xs">{tab.emoji}</span>
                   <span>{tab.label}</span>
                 </span>
-                {isActive && <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-10 bg-white/60 rounded-l-full shadow-sm" />}
+                {isActive && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-10 bg-white/60 rounded-r-full shadow-sm" />}
               </button>
             );
           })}
         </div>
 
         {/* Main Content – AnimatePresence removes the blue flash */}
-        <div className={`absolute inset-0 pl-14 ${currentTheme.card}`}>
+        <div className={`absolute inset-0 pr-14 ${currentTheme.card}`}>
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSection}
